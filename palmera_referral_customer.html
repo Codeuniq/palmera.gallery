@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1e5">
+<title>Palmera  | Refer & Earn</title>
+<link href="images/favi.webp" rel="icon">
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
+<style>
+:root{
+ --gold:#c5a04b;
+ --gold2:#92702f;
+ --cream:#f7f1e5;
+ --ink:#29271f;
+ --muted:#817b70;
+ --line:#e8dfce;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--ink);
+ font-family:Roboto,Arial,sans-serif;
+}
+
+button,input{font:inherit}
+
+.wrap{
+ max-width:1050px;
+ margin:auto;
+ padding:28px 18px 55px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+
+.brand{
+ font:25px Marcellus,serif;
+ letter-spacing:5px;
+ color:var(--gold2);
+}
+
+.brand small{
+ display:block;
+ text-align:center;
+ font:9px Roboto,sans-serif;
+ letter-spacing:4px;
+ margin-top:4px;
+}
+
+.pill{
+ border:1px solid var(--gold);
+ color:var(--gold2);
+ border-radius:30px;
+ padding:9px 13px;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.hero{
+ text-align:center;
+ padding:25px 10px 35px;
+}
+
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--gold2);
+ font-weight:700;
+}
+
+.hero h1{
+ font:clamp(36px,6vw,58px) Marcellus,serif;
+ font-weight:400;
+ line-height:1.12;
+ margin:15px 0;
+}
+
+.hero h1 span{color:var(--gold2)}
+
+.hero p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+}
+
+.card{
+ max-width:760px;
+ margin:0 auto 22px;
+ padding:30px;
+ border-radius:19px;
+ color:#fff8e8;
+ background:
+ radial-gradient(circle at 90% 5%,#ffffff2b,transparent 34%),
+ linear-gradient(125deg,#514124,#b08a3e 58%,#80602d);
+ box-shadow:0 16px 36px #71552b26;
+}
+
+.cardtop,.stats{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.cardbrand{
+ font:21px Marcellus,serif;
+ letter-spacing:4px;
+}
+
+.cardtag{
+ font-size:9px;
+ letter-spacing:1.5px;
+ border:1px solid #ffffff66;
+ border-radius:20px;
+ padding:8px 11px;
+}
+
+.cardlabel{
+ margin-top:34px;
+ font-size:10px;
+ letter-spacing:3px;
+ opacity:.8;
+}
+
+.code{
+ font:clamp(22px,5vw,40px) Marcellus,serif;
+ letter-spacing:2px;
+ margin:10px 0 25px;
+ overflow-wrap:anywhere;
+}
+
+.stats{
+ border-top:1px solid #ffffff55;
+ padding-top:17px;
+}
+
+.stats small{
+ display:block;
+ font-size:9px;
+ opacity:.75;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+
+.stats strong{
+ font-size:13px;
+ font-weight:500;
+}
+
+.panel{
+ background:var(--white);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:25px;
+ margin:17px 0;
+}
+
+.panel h2{
+ font:23px Marcellus,serif;
+ font-weight:400;
+ margin:0 0 9px;
+}
+
+.desc{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.7;
+ margin:0;
+}
+
+.field{margin-top:17px}
+
+.field label{
+ display:block;
+ font-size:10px;
+ letter-spacing:1.5px;
+ color:var(--muted);
+ margin-bottom:9px;
+}
+
+.iti{width:100%}
+
+.iti input{
+ width:100%;
+ height:49px;
+ padding-top:12px !important;
+ padding-bottom:12px !important;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:white;
+ outline:none;
+ font-size:16px;
+}
+
+.iti input:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #c5a04b18;
+}
+
+.iti__country-list{
+ z-index:100;
+ max-width:min(320px,85vw);
+}
+
+.iti__selected-country{
+ border-radius:8px 0 0 8px;
+}
+
+.validation{
+ font-size:12px;
+ margin-top:9px;
+ min-height:17px;
+ color:var(--gold2);
+}
+
+.linkbox{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ background:#fcfaf5;
+ border:1px dashed var(--gold);
+ padding:15px;
+ border-radius:9px;
+ margin:17px 0;
+ min-width:0;
+}
+
+.linkbox span{
+ font-size:14px;
+ color:var(--gold2);
+ overflow-wrap:anywhere;
+ flex:1;
+ min-width:0;
+ font-weight:700;
+}
+
+.btn{
+ border:0;
+ border-radius:7px;
+ padding:14px 17px;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.5px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.btn:hover:not(:disabled){
+ transform:translateY(-1px);
+}
+
+.dark{background:#29271f;color:white}
+.wa{background:#267b50;color:white}
+
+.outline{
+ background:transparent;
+ border:1px solid var(--gold);
+ color:var(--gold2);
+}
+
+.btn:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:14px;
+}
+
+.actions .btn{flex:1}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+.step{
+ background:#fcfaf5;
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:17px 12px;
+ text-align:center;
+}
+
+.ico{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:#f3ead6;
+ color:var(--gold2);
+ display:grid;
+ place-items:center;
+ margin:0 auto 10px;
+ font-size:18px;
+}
+
+.step h3{
+ font:15px Marcellus,serif;
+ font-weight:400;
+ margin:0 0 7px;
+}
+
+.step p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.55;
+ margin:0;
+}
+
+.notice{
+ background:#fff9e9;
+ border:1px solid #ead9ae;
+ border-radius:10px;
+ padding:14px 15px;
+ color:#6d5729;
+ font-size:12px;
+ line-height:1.7;
+ margin-top:16px;
+}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:2px;
+ padding:30px 0 0;
+}
+
+.toast{
+ position:fixed;
+ bottom:22px;
+ left:50%;
+ transform:translate(-50%,100px);
+ background:#29271f;
+ color:white;
+ padding:12px 18px;
+ border-radius:8px;
+ font-size:12px;
+ transition:.25s;
+ z-index:200;
+ max-width:90%;
+ text-align:center;
+}
+
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:650px){
+ .wrap{padding:20px 13px 40px}
+ .brand{font-size:21px}
+ .hero{padding:22px 4px 28px}
+ .card{padding:23px 19px}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:19px 15px}
+ .stats strong{font-size:12px}
+ .linkbox{align-items:flex-start;flex-direction:column}
+ .linkbox .btn{width:100%}
+ .actions{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+ <div class="brand pointer" onclick="window.location.href=''">
+  <img src="images/logoab.webp" alt="Logo" style="width:auto;height:80px;">
+ </div>
+ <div class="pill pointer" onclick="window.location.href=''">Back to Home ↗</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="eyebrow">THE Palmera REWARDS CLUB</div>
+
+ <h1>
+  Share The Elegance.<br>
+  <span>Earn The Rewards.</span>
+ </h1>
+
+ <p>
+  Invite friends to discover Palmera .<br>
+  Every verified successful referral earns 10 points.
+ </p>
+</section>
+
+<!-- REFERRAL CARD -->
+
+<section class="card">
+
+ <div class="cardtop">
+  <div class="cardbrand">Palmera</div>
+  <div class="cardtag">YOUR REFERRAL PASS</div>
+ </div>
+
+ <div class="cardlabel">YOUR PERSONAL REFERRAL CODE</div>
+
+ <div class="code" id="refCode">
+  PAL+ NUMBER
+ </div>
+
+ <div class="stats">
+
+  <div>
+   <small>POINTS PER REFERRAL</small>
+   <strong>10 POINTS</strong>
+  </div>
+
+  <div>
+   <small>REWARD MILESTONE</small>
+   <strong>100 POINTS</strong>
+  </div>
+
+  <div>
+    <small>REWARD OPTIONS</small>
+    <strong>1 Palmera ITEM – 100% FREE</strong>
+</div>
+
+ </div>
+
+</section>
+
+<!-- CUSTOMER DETAILS -->
+
+<section class="panel">
+
+ <h2>Customer Details</h2>
+
+ <p class="desc">
+  Select your country and enter your complete mobile number
+  to generate your personal referral code.
+ </p>
+
+ <div class="field">
+
+  <label>YOUR MOBILE NUMBER</label>
+
+  <input
+   type="tel"
+   id="customerPhone"
+   autocomplete="tel"
+   placeholder="Enter mobile number"
+  >
+
+  <div class="validation" id="phoneStatus">
+   Your referral code will appear automatically.
+  </div>
+
+ </div>
+
+ <button
+  class="btn dark"
+  id="saveProfile"
+  disabled
+  style="width:100%;margin-top:14px">
+
+  GENERATE MY REFERRAL CODE
+
+ </button>
+
+</section>
+
+<!-- SHARE INVITATION -->
+
+<section class="panel">
+
+ <h2>Introduce Palmera To Your Friends</h2>
+
+ <p class="desc">
+  Share Palmera  with your friends.
+  Your personal referral code will automatically
+  be added to your WhatsApp invitation.
+ </p>
+
+ <div class="linkbox">
+
+  <span id="shareCodePreview">
+   Enter your mobile number first
+  </span>
+
+  <button
+   class="btn outline"
+   id="copyCode"
+   disabled>
+
+   COPY CODE
+
+  </button>
+
+ </div>
+
+ <div class="actions">
+
+  <button
+   class="btn wa"
+   id="shareWA"
+   disabled>
+
+   ✆ SHARE INVITATION ON WHATSAPP
+
+  </button>
+
+ </div>
+
+ <p class="desc" style="margin-top:13px;font-size:11px">
+  Select your friend in WhatsApp and send your invitation.
+ </p>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="panel">
+
+ <h2>How It Works</h2>
+
+ <p class="desc">
+  A simple referral programme for Palmera customers.
+ </p>
+
+ <div class="steps">
+
+  <div class="step">
+   <div class="ico">↗</div>
+   <h3>Share</h3>
+   <p>Introduce Palmera  to your friends.</p>
+  </div>
+
+  <div class="step">
+   <div class="ico">♡</div>
+   <h3>Friend Orders</h3>
+   <p>Your friend contacts Palmera and shares your code.</p>
+  </div>
+
+  <div class="step">
+   <div class="ico">✦</div>
+   <h3>Verification</h3>
+   <p>Palmera checks the completed order and referral.</p>
+  </div>
+
+  <div class="step">
+   <div class="ico">🎁</div>
+   <h3>Get Rewarded</h3>
+   <p>Palmera confirms 10 points for a valid referral.</p>
+  </div>
+
+ </div>
+
+ <div class="notice">
+    <strong>Reward Rules</strong><br>
+    1 successful referral resulting in a confirmed customer purchase = 10 points.<br>
+    100 verified points (10 successful customer purchases) = Eligible to receive 1 Palmera item absolutely FREE (100% discount), subject to Palmera's confirmation and reward terms.
+</div>
+
+</section>
+
+<footer>
+ Palmera  · THE ART OF ELEGANCE
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- INTERNATIONAL PHONE LIBRARY: COUNTRY FLAGS ONLY, NO VALIDATION -->
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
+<script>
+
+/* =====================================
+   Palmera  REFERRAL SYSTEM
+   VALIDATION COMPLETELY REMOVED
+   ===================================== */
+
+const PROFILE_KEY = "Palmera_referral_no_validation_v1";
+
+const $ = id => document.getElementById(id);
+
+const phoneInput = $("customerPhone");
+
+/* COUNTRY SELECTOR */
+
+const iti = window.intlTelInput(phoneInput, {
+
+ initialCountry:"ae",
+
+ separateDialCode:false,
+
+ nationalMode:false,
+
+ allowDropdown:true,
+
+ autoPlaceholder:"aggressive",
+
+ formatOnDisplay:true,
+
+ // No validation and no strict mode
+
+});
+
+
+/* TOAST */
+
+function toast(message){
+
+ const t = $("toast");
+
+ t.textContent = message;
+
+ t.classList.add("show");
+
+ clearTimeout(window.__toastTimer);
+
+ window.__toastTimer = setTimeout(()=>{
+  t.classList.remove("show");
+ },2500);
+
+}
+
+
+/* GET PHONE NUMBER WITHOUT VALIDATION */
+
+function getFullPhoneNumber(){
+
+ const typed = phoneInput.value.trim();
+
+ if(!typed) return "";
+
+ // If user types an international number
+ // beginning with +, keep its country code.
+
+ if(typed.startsWith("+")){
+  return "+" + typed.replace(/\D/g,"");
+ }
+
+ // Otherwise add the selected country's dial code.
+ const country = iti.getSelectedCountryData();
+
+ const dialCode = country && country.dialCode
+  ? country.dialCode
+  : "";
+
+ let nationalNumber = typed.replace(/\D/g,"");
+
+ // Remove a leading trunk zero for the selected
+ // country's international format.
+ nationalNumber = nationalNumber.replace(/^0+/,"");
+
+ if(!dialCode && !nationalNumber){
+  return "";
+ }
+
+ return "+" + dialCode + nationalNumber;
+}
+
+
+/* REFERRAL CODE */
+
+function getCode(){
+
+ const phone = getFullPhoneNumber();
+
+ if(!phone) return "";
+
+ return "PAL" + phone.replace(/\D/g,"");
+
+}
+
+
+/* UPDATE SCREEN */
+
+function updateScreen(){
+
+ const code = getCode();
+
+ $("refCode").textContent =
+  code || "PAL+ NUMBER";
+
+ $("shareCodePreview").textContent =
+  code || "Enter your mobile number first";
+
+ $("phoneStatus").textContent =
+  code
+   ? "Your referral code is ready."
+   : "Your referral code will appear automatically.";
+
+ // Only empty input disables the buttons.
+ // No number validation is performed.
+
+ $("saveProfile").disabled = !code;
+
+ $("copyCode").disabled = !code;
+
+ $("shareWA").disabled = !code;
+
+}
+
+
+/* SAVE CUSTOMER PROFILE */
+
+function saveProfile(){
+
+ const phone = getFullPhoneNumber();
+
+ const code = getCode();
+
+ if(!code){
+  toast("Please enter your mobile number.");
+  return "";
+ }
+
+ localStorage.setItem(
+  PROFILE_KEY,
+  JSON.stringify({
+   phone:phone,
+   code:code
+  })
+ );
+
+ toast("Your referral code is ready!");
+
+ return code;
+
+}
+
+
+/* WHATSAPP MESSAGE */
+
+function buildReferralMessage(code){
+
+ return [
+
+ "# *Discover Palmera !* #",
+
+"",
+
+"Hi!",
+
+"",
+
+"I would love to introduce you to *Palmera *, where elegance meets style.",
+
+"",
+
+"Explore their beautiful collections and discover something special!",
+
+"",
+
+"# *A little gift for you!*",
+
+"",
+
+"Use my personal referral code when shopping at Palmera :",
+
+"",
+
+"━━━━━━━━━━━━━━━━━━━━",
+
+"# *MY PERSONAL REFERRAL CODE*",
+
+"",
+
+"*" + code + "*",
+
+"",
+
+"━━━━━━━━━━━━━━━━━━━━",
+
+"",
+
+" *Palmera Gallery*",
+
+"Website: https://plamera.gallery/",
+
+"WhatsApp: +971507135589",
+
+"",
+
+"# *HOW TO USE MY REFERRAL CODE*",
+
+"",
+
+"1. Visit the Palmera website and explore the collection. Website: https://plamera.gallery/",
+
+"2. Select your favourite items and proceed to checkout.",
+
+"3. Enter my personal referral code in the *Referral Code* field during checkout.",
+
+"4. Complete your purchase successfully.",
+
+"",
+
+"*That's it! Once your purchase is successfully completed with my referral code, my referral will be recorded.*",
+
+"",
+
+" *NOTE:* Please make sure to enter my referral code in the Referral Code option before completing your purchase.",
+
+"",
+
+"Thank you!"
+
+ ].join("\n");
+
+}
+
+
+/* LIVE NUMBER INPUT */
+
+phoneInput.addEventListener("input",updateScreen);
+
+phoneInput.addEventListener("countrychange",updateScreen);
+
+
+/* GENERATE REFERRAL CODE */
+
+$("saveProfile").addEventListener("click",()=>{
+
+ saveProfile();
+
+});
+
+
+/* SHARE WHATSAPP */
+
+$("shareWA").addEventListener("click",()=>{
+
+ const code = saveProfile();
+
+ if(!code) return;
+
+ const message = buildReferralMessage(code);
+
+ const whatsappURL =
+  "https://wa.me/?text=" +
+  encodeURIComponent(message);
+
+ window.open(
+  whatsappURL,
+  "_blank",
+  "noopener"
+ );
+
+});
+
+
+/* COPY REFERRAL CODE */
+
+$("copyCode").addEventListener("click",async()=>{
+
+ const code = getCode();
+
+ if(!code) return;
+
+ try{
+
+  await navigator.clipboard.writeText(code);
+
+  toast("Referral code copied successfully!");
+
+ }catch(error){
+
+  toast("Unable to copy. Check browser permissions.");
+
+ }
+
+});
+
+
+/* RESTORE SAVED NUMBER */
+
+try{
+
+ const saved = JSON.parse(
+  localStorage.getItem(PROFILE_KEY) || "null"
+ );
+
+ if(saved && saved.phone){
+
+  iti.setNumber(saved.phone);
+
+ }
+
+}catch(error){
+
+ console.log("No saved customer details.");
+
+}
+
+
+/* INITIAL UPDATE */
+
+updateScreen();
+
+</script>
+
+</body>
+</html>
