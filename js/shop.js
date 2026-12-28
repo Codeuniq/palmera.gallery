@@ -464,7 +464,7 @@ function submitCustomerDetails() {
 	whatsappText += `\n*Delivery Address*\n`;
 	whatsappText += `\n${fullAddress}\n`;
 
-	const finalUrl = `https://wa.me/971507135589?text=${encodeURIComponent(whatsappText)}`;
+	const finalUrl = `https://wa.me/971501862168?text=${encodeURIComponent(whatsappText)}`;
 
 	// window.location.href = finalUrl;
 	window.open(finalUrl, '_blank');
